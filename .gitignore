@@ -1,0 +1,28 @@
+# R temporary files
+.Rhistory
+.Rdata
+.RData
+.Rproj.user/
+*.Rproj
+
+# Output files
+Rplots.pdf
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+.cursor/
+
+# Dataset folder
+Dataset/
+
+# Extraction files
+extracted_content.txt
+extract_materials.ps1
+_temp_extract/
+*.csv
