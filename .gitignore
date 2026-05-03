@@ -20,9 +20,12 @@ desktop.ini
 
 # Dataset folder
 Dataset/
+plots/
 
 # Extraction files
 extracted_content.txt
 extract_materials.ps1
 _temp_extract/
 *.csv
+*.pdf
+*.md
