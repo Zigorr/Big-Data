@@ -1,19 +1,8 @@
-
-# ==========================================================
-# Big Data Analytics Project - Steam Games Dataset
-# ==========================================================
-
 dir.create("plots", showWarnings = FALSE)
 
 # ==========================================================
 # 1. Data Loading and Inspection
 # ==========================================================
-
-# The CSV header has 39 fields but data rows have 40: the header merges
-# "Discount" and "DLC count" into one field "DiscountDLC count".
-# R interprets the extra data column as row names, shifting all columns.
-# Fix: read with header=FALSE, assign corrected 40-column header manually.
-
 raw <- read.csv("Dataset/games.csv", header = FALSE, skip = 1,
                 stringsAsFactors = FALSE, na.strings = "", quote = "\"")
 
@@ -214,8 +203,6 @@ hist(df_filtered$Price[df_filtered$Price <= 70],
      col = "lightblue", border = "white", breaks = 30)
 dev.off()
 
-# Observation: heavily right-skewed, most games priced under $20,
-# large concentration of free-to-play titles
 
 
 # ---- Plot 2: Boxplot - Metacritic Scores ----
@@ -230,8 +217,6 @@ boxplot(meta_scores,
 rug(meta_scores, side = 2)
 dev.off()
 
-# Observation: roughly normal around 70-75, outliers on the low end
-# represent critically panned games, IQR between 60-80
 
 
 # ---- Plot 3: Scatter Plot - Price vs Positive Ratio ----
@@ -243,8 +228,7 @@ plot(df_filtered$Price[mask], df_filtered$positive_ratio[mask],
      pch = 19, col = rgb(0.2, 0.4, 0.8, 0.3), cex = 0.6)
 dev.off()
 
-# Observation: no strong linear relationship, games at all price
-# points get both good and bad reviews, cheap games show more variance
+
 
 
 # ---- Plot 4: Bar Chart - Metacritic by Platform ----
@@ -260,9 +244,6 @@ barplot(avg_meta_plat,
         border = "white", las = 2, ylim = c(0, 100))
 dev.off()
 
-# Observation: multi-platform games (Win+Mac+Linux) have higher
-# Metacritic scores on average, suggests quality studios invest
-# in broader platform support
 
 
 # ---- Plot 5: Pie Chart - Genre Distribution ----
@@ -281,8 +262,7 @@ pie(pie_data, labels = lbls,
     main = "Games by Primary Genre (Top 8 + Other)")
 dev.off()
 
-# Observation: Indie and Action dominate the catalog,
-# Casual and Adventure also hold large shares
+
 
 
 # ---- Plot 6: Density Plot - Average Playtime ----
@@ -298,8 +278,6 @@ plot(density(playtime_vals),
 lines(density(playtime_vals, adjust = 2), lty = "dotted", col = "darkgreen", lwd = 2)
 dev.off()
 
-# Observation: extremely right-skewed, most games have low playtime,
-# long tail from multiplayer/sandbox games with thousands of minutes
 
 
 # ---- Plot 7: Dot Chart - Positive Ratio by Genre ----
@@ -317,8 +295,7 @@ dotchart(avg_ratio_genre,
          pch = 19, col = "red", cex = 1.2)
 dev.off()
 
-# Observation: genres have varying satisfaction levels,
-# some consistently earn higher positive ratios than others
+
 
 
 # ---- Plot 8: Pairs Plot ----
@@ -335,8 +312,7 @@ pairs(pairs_sample[, c("Price", "Metacritic.score",
       pch = 19, col = rgb(0.2, 0.4, 0.8, 0.4), cex = 0.6)
 dev.off()
 
-# Observation: Metacritic and positive_ratio show moderate positive
-# correlation, price has weak relationships with other variables
+
 
 
 # ---- Plot 9: Bar Chart - Games Per Year ----
@@ -351,8 +327,6 @@ barplot(year_counts,
         col = "lightblue", border = "white", las = 2, cex.names = 0.7)
 dev.off()
 
-# Observation: exponential increase after 2014 when Valve opened
-# Steam to more developers via Steam Direct
 
 
 # ---- Plot 10: Correlation Matrix Heatmap ----
@@ -374,9 +348,6 @@ dev.off()
 cat("\n--- Correlation Matrix ---\n")
 print(round(cor_matrix, 3))
 
-# Observation: Positive and Negative review counts are strongly correlated
-# (popular games get both). Metacritic and positive_ratio show moderate
-# positive correlation. Price has weak correlations with most variables.
 
 
 # ---- Plot 11: Combined Figure ----
@@ -413,8 +384,6 @@ barplot(year_counts, main = "Games Per Year", ylab = "Count",
 par(mfrow = c(1, 1))
 dev.off()
 
-# Combined view: Steam is dominated by cheap indie games, the platform
-# grew explosively post-2014, user reception is positive but variable
 
 
 # ==========================================================
