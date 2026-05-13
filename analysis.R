@@ -408,7 +408,7 @@ reg_data <- reg_data[complete.cases(
 
 cat("Regression dataset:", nrow(reg_data), "games\n")
 
-# train/test split (70/30) - lab 8 style
+# train/test split (70/30)
 set.seed(42)
 ind <- sample(2, nrow(reg_data), prob = c(0.7, 0.3), replace = TRUE)
 train_set <- reg_data[ind == 1, ]
@@ -469,15 +469,37 @@ cluster_vars <- cluster_vars[complete.cases(cluster_vars), ]
 cat("Clustering dataset:", nrow(cluster_vars), "games\n")
 
 # normalize
+# normalize
 cluster_scaled <- scale(cluster_vars)
 
 # elbow method
+# determine the optimal k using a straight line from the first and last points
+# the point farthest away from the perpendicular line is the elbow
 set.seed(42)
 wss <- numeric(10)
-for (k in 1:10) {
+wss_min <- Inf
+k_best <- 1
+k_values <- 1:10
+
+# populate the wss array 
+for (k in k_values) {
   wss[k] <- kmeans(cluster_scaled, centers = k, nstart = 25, iter.max = 200,
                    algorithm = "Lloyd")$tot.withinss
 }
+
+# get the initial and last points to draw the line between
+p1 <- c(k_values[1], wss[1])
+p2 <- c(k_values[length(k_values)], wss[length(wss)])
+
+distances <- sapply(k_values, function(k) {
+  p3 <- c(k, wss[k])
+  v1 <- p2 - p1
+  v2 <- p1 - p3
+  abs(v1[1] * v2[2] - v1[2] * v2[1]) / sqrt(sum(v1^2))
+})
+
+k_best <- which.max(distances)
+
 pdf("plots/Plot13_Elbow_Method.pdf", width = 8, height = 6)
 plot(1:10, wss, type = "b",
      main = "Elbow Method for Optimal k",
@@ -487,7 +509,7 @@ dev.off()
 
 # apply k-means with k=4
 set.seed(42)
-kc <- kmeans(cluster_scaled, centers = 4, nstart = 25, iter.max = 200,
+kc <- kmeans(cluster_scaled, centers = k_best, nstart = 25, iter.max = 200,
              algorithm = "Lloyd")
 kc
 
