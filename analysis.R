@@ -196,7 +196,7 @@ if (t_result$p.value < 0.05) {
 # ==========================================================
 
 # ---- Plot 1: Histogram - Price Distribution ----
-pdf("plots/Plot01_Price_Histogram.pdf", width = 8, height = 6)
+png("plots/Plot01_Price_Histogram.png", width = 8, height = 6, units = "in", res = 300)
 hist(df_filtered$Price[df_filtered$Price <= 70],
      main = "Distribution of Game Prices (up to $70)",
      xlab = "Price (USD)", ylab = "Frequency",
@@ -208,7 +208,7 @@ dev.off()
 # ---- Plot 2: Boxplot - Metacritic Scores ----
 meta_scores <- df_filtered$Metacritic.score[!is.na(df_filtered$Metacritic.score)]
 
-pdf("plots/Plot02_Metacritic_Boxplot.pdf", width = 8, height = 6)
+png("plots/Plot02_Metacritic_Boxplot.png", width = 8, height = 6, units = "in", res = 300)
 boxplot(meta_scores,
         main = "Distribution of Metacritic Scores",
         ylab = "Metacritic Score",
@@ -221,7 +221,7 @@ dev.off()
 
 # ---- Plot 3: Scatter Plot - Price vs Positive Ratio ----
 mask <- df_filtered$Price <= 70 & !is.na(df_filtered$positive_ratio)
-pdf("plots/Plot03_Price_vs_Ratio_Scatter.pdf", width = 8, height = 6)
+png("plots/Plot03_Price_vs_Ratio_Scatter.png", width = 8, height = 6, units = "in", res = 300)
 plot(df_filtered$Price[mask], df_filtered$positive_ratio[mask],
      main = "Price vs Positive Review Ratio",
      xlab = "Price (USD)", ylab = "Positive Review Ratio",
@@ -236,7 +236,7 @@ meta_plat <- df_filtered[!is.na(df_filtered$Metacritic.score), ]
 avg_meta_plat <- tapply(meta_plat$Metacritic.score, meta_plat$Platform, mean)
 avg_meta_plat <- sort(avg_meta_plat, decreasing = TRUE)
 
-pdf("plots/Plot04_Metacritic_by_Platform_Bar.pdf", width = 8, height = 6)
+png("plots/Plot04_Metacritic_by_Platform_Bar.png", width = 8, height = 6, units = "in", res = 300)
 barplot(avg_meta_plat,
         main = "Average Metacritic Score by Platform",
         xlab = "Platform", ylab = "Average Metacritic Score",
@@ -256,7 +256,7 @@ pct <- round(pie_data / sum(pie_data) * 100, 1)
 lbls <- paste(names(pie_data), pct)
 lbls <- paste(lbls, "%", sep = "")
 
-pdf("plots/Plot05_Genre_Pie.pdf", width = 8, height = 6)
+png("plots/Plot05_Genre_Pie.png", width = 8, height = 6, units = "in", res = 300)
 pie(pie_data, labels = lbls,
     col = rainbow(length(pie_data)),
     main = "Games by Primary Genre (Top 8 + Other)")
@@ -270,7 +270,7 @@ playtime_vals <- df_filtered$Average.playtime.forever[
   df_filtered$Average.playtime.forever > 0 &
   df_filtered$Average.playtime.forever <= 5000]
 
-pdf("plots/Plot06_Playtime_Density.pdf", width = 8, height = 6)
+png("plots/Plot06_Playtime_Density.png", width = 8, height = 6, units = "in", res = 300)
 plot(density(playtime_vals),
      main = "Density Plot of Average Playtime (minutes)",
      xlab = "Average Playtime (minutes)", ylab = "Density",
@@ -288,7 +288,7 @@ avg_ratio_genre <- tapply(genre_sub$positive_ratio, genre_sub$Primary.genre,
 avg_ratio_genre <- sort(avg_ratio_genre)
 avg_ratio_genre <- setNames(as.numeric(avg_ratio_genre), names(avg_ratio_genre))
 
-pdf("plots/Plot07_Ratio_by_Genre_Dot.pdf", width = 8, height = 6)
+png("plots/Plot07_Ratio_by_Genre_Dot.png", width = 8, height = 6, units = "in", res = 300)
 dotchart(avg_ratio_genre,
          main = "Average Positive Review Ratio by Genre (Top 10)",
          xlab = "Average Positive Ratio",
@@ -305,7 +305,7 @@ pairs_data <- df_filtered[!is.na(df_filtered$Metacritic.score) &
 set.seed(42)
 pairs_sample <- pairs_data[sample(nrow(pairs_data), min(2000, nrow(pairs_data))), ]
 
-pdf("plots/Plot08_Pairs_Plot.pdf", width = 10, height = 10)
+png("plots/Plot08_Pairs_Plot.png", width = 10, height = 10, units = "in", res = 300)
 pairs(pairs_sample[, c("Price", "Metacritic.score",
                         "positive_ratio", "Average.playtime.forever")],
       main = "Pairwise Relationships",
@@ -320,7 +320,7 @@ year_table <- table(df_filtered$Release.year)
 valid_years <- as.numeric(names(year_table))
 year_counts <- year_table[valid_years >= 2000 & valid_years <= 2024]
 
-pdf("plots/Plot09_Games_Per_Year_Bar.pdf", width = 10, height = 6)
+png("plots/Plot09_Games_Per_Year_Bar.png", width = 10, height = 6, units = "in", res = 300)
 barplot(year_counts,
         main = "Number of Games Released Per Year (2000-2024)",
         xlab = "Year", ylab = "Number of Games",
@@ -336,7 +336,7 @@ num_cols <- c("Price", "Metacritic.score", "User.score", "Positive", "Negative",
 cor_data <- df_filtered[, num_cols]
 cor_matrix <- cor(cor_data, use = "pairwise.complete.obs")
 
-pdf("plots/Plot10_Correlation_Matrix.pdf", width = 10, height = 9)
+png("plots/Plot10_Correlation_Matrix.png", width = 10, height = 9, units = "in", res = 300)
 col_palette <- colorRampPalette(c("#2166AC", "#67A9CF", "#D1E5F0",
                                    "#FFFFFF",
                                    "#FDDBC7", "#EF8A62", "#B2182B"))(200)
@@ -351,7 +351,7 @@ print(round(cor_matrix, 3))
 
 
 # ---- Plot 11: Combined Figure ----
-pdf("plots/Plot11_Combined_Figure.pdf", width = 16, height = 8)
+png("plots/Plot11_Combined_Figure.png", width = 16, height = 8, units = "in", res = 300)
 par(mfrow = c(2, 4), mar = c(4, 4, 3, 1))
 
 hist(df_filtered$Price[df_filtered$Price <= 70],
@@ -443,7 +443,7 @@ cat("RMSE:", round(rmse, 4), "\n")
 cat("MAE:", round(mae, 4), "\n")
 
 # predicted vs actual
-pdf("plots/Plot12_Predicted_vs_Actual.pdf", width = 8, height = 6)
+png("plots/Plot12_Predicted_vs_Actual.png", width = 8, height = 6, units = "in", res = 300)
 plot(pred_lm, test_set$Metacritic.score,
      main = "Predicted vs Actual Metacritic Scores",
      xlab = "Predicted", ylab = "Actual",
@@ -500,7 +500,7 @@ distances <- sapply(k_values, function(k) {
 
 k_best <- which.max(distances)
 
-pdf("plots/Plot13_Elbow_Method.pdf", width = 8, height = 6)
+png("plots/Plot13_Elbow_Method.png", width = 8, height = 6, units = "in", res = 300)
 plot(1:10, wss, type = "b",
      main = "Elbow Method for Optimal k",
      xlab = "Number of Clusters (k)", ylab = "Total Within-Cluster SS",
@@ -522,7 +522,7 @@ print(round(centers, 2))
 cat("Between SS / Total SS:", round(kc$betweenss / kc$totss * 100, 2), "%\n")
 
 # plot clusters
-pdf("plots/Plot14_KMeans_Clusters.pdf", width = 8, height = 6)
+png("plots/Plot14_KMeans_Clusters.png", width = 8, height = 6, units = "in", res = 300)
 plot(cluster_vars$Price, cluster_vars$positive_ratio,
      col = kc$cluster, pch = 19, cex = 0.5,
      main = "K-Means Clusters: Price vs Positive Ratio",
@@ -574,7 +574,7 @@ dt_model <- rpart(Reception ~ Price + Achievements + Average.playtime.forever +
 cat("\n--- Decision Tree Rules ---\n")
 print(dt_model)
 
-pdf("plots/Plot15_Decision_Tree.pdf", width = 12, height = 8)
+png("plots/Plot15_Decision_Tree.png", width = 12, height = 8, units = "in", res = 300)
 rpart.plot(dt_model, type = 4, extra = 104, under = TRUE,
            main = "Decision Tree: Game Reception Classification",
            box.palette = c("#EF8A62", "#67A9CF"),
